@@ -22,35 +22,112 @@ ml-portfolio/
 └── README.md
 ```
 
+---
+
+## 📊 Dataset → Algorithm Guide
+
+This table shows **which dataset is best suited for which ML algorithm** and why:
+
+### 🔵 Supervised Learning — Regression
+
+| Dataset | File | Best Algorithm | Why It Works |
+|---------|------|---------------|--------------|
+| Lion Nose Color | `lion-nose-color.csv` | **Simple Linear Regression** | 2 continuous variables (age → proportion_black), perfect linear relationship, small & clean |
+| Blood Pressure USA | `blood-pressure-usa.csv` | **Multiple Linear Regression, Polynomial Regression** | Multiple numeric targets (bp1, bp2, bp3), age as predictor, shows real-world regression with noise |
+| Typing Speeds | `typing-speeds.csv` | **Neural Networks (Regression), Ridge/Lasso** | 168K rows, many features, continuous target (AVG_WPM_15), ideal for deep learning & regularization |
+| Car Dimensions | `car-dimensions.csv` | **Multiple Regression, Feature Engineering** | Multiple continuous features (length, width, height), good for showing multicollinearity |
+
+### 🟢 Supervised Learning — Classification
+
+| Dataset | File | Best Algorithm | Why It Works |
+|---------|------|---------------|--------------|
+| Animal Sleep | `animal-sleep.csv` | **Logistic Regression** | 3 clean classes (herbivore/omnivore/carnivore), few features, great for showing decision boundaries |
+| Jean Pockets | `jean-pocket-measurements.csv` | **KNN** | Binary target (men/women), 4 distance-based measurements, small dataset perfect for instance-based learning |
+| Typing Speeds | `typing-speeds.csv` | **Decision Trees, Random Forest, Ensemble Methods** | Large dataset, mix of categorical & numeric features, naturally splits into fast/medium/slow typers |
+| Banknote Dimensions | `banknote-dimensions.csv` | **SVM** | Numeric measurements (length, width), multiple currency classes, clean separation in feature space |
+| Emoji Sentiment | `emoji-sentiment.csv` | **Naive Bayes, SVM (text)** | Text features (Unicode names), 3 sentiment classes, ideal for NLP classification |
+
+### 🟡 Unsupervised Learning
+
+| Dataset | File | Best Algorithm | Why It Works |
+|---------|------|---------------|--------------|
+| World Indicators | `world-indicators.csv` | **K-Means, DBSCAN, Hierarchical Clustering** | Countries naturally cluster by development level, multiple continuous features, has ground truth (regions) to validate |
+| World Indicators | `world-indicators.csv` | **PCA, t-SNE** | 5+ correlated features that can be reduced, regions provide color labels for visualization |
+| Frog Reflectance | `frog-reflectance.csv` | **PCA** | Few features, good for showing from-scratch eigendecomposition |
+| Naming Colors | `munsell-array-fixed-choice.csv` | **Clustering** | Color perception data, natural groupings in color space |
+
+### 🔴 Deep Learning & NLP
+
+| Dataset | File | Best Algorithm | Why It Works |
+|---------|------|---------------|--------------|
+| Typing Speeds | `typing-speeds.csv` | **Neural Networks (MLP)** | 168K rows provides enough data to train a deep network, regression & classification tasks possible |
+| Emoji Sentiment | `emoji-sentiment.csv` | **NLP (TF-IDF + classifiers)** | Text data (Unicode names), sentiment scores, perfect for text vectorization & sentiment analysis |
+
+---
+
+## 🗂 Dataset Details
+
+| File | Columns | Rows | Data Types | Domain |
+|------|---------|------|-----------|--------|
+| `blood-pressure-usa.csv` | age, bp1, bp2, bp3 | 100 | All numeric | Medical |
+| `lion-nose-color.csv` | age, proportion_black | 92 | All numeric | Biology |
+| `car-dimensions.csv` | brand_model, length, width, height, year, generation | 106 | Mixed | Automotive |
+| `animal-sleep.csv` | animal, diet, sleep, mass | 78 | Mixed (categorical target) | Biology |
+| `typing-speeds.csv` | PARTICIPANT_ID, AGE, HAS_TAKEN_TYPING_COURSE, COUNTRY, LAYOUT, NATIVE_LANGUAGE, FINGERS, KEYBOARD_TYPE, ERROR_RATE, AVG_WPM_15, ROR | 168,595 | Mixed | Human Performance |
+| `emoji-sentiment.csv` | Char, Occurrences, Position, Neg, Neut, Pos, Unicode name, Unicode block | 752 | Mixed (text + numeric) | NLP/Sentiment |
+| `world-indicators.csv` | year, region, population, life_expectancy, child_mortality, babies_per_woman, income_per_person | 1,505 | Mixed | Economics |
+| `jean-pocket-measurements.csv` | brand, style, gender, height_front, width_front, height_back, width_back | 81 | Mixed (binary target) | Fashion |
+| `banknote-dimensions.csv` | currency, code, value, length, width | ~200 | Mixed | Finance |
+| `frog-reflectance.csv` | pop_id, back_brightness, belly_brightness | ~20 | Numeric | Biology |
+| `frog-toxicity.csv` | pop_id, frog_id, toxicity | ~30 | Mixed | Biology |
+| `people-on-banknotes.csv` | country, currency, name, gender, occupation, value, first_appearance, death | ~100 | Categorical-heavy | Social |
+| `munsell-array-fixed-choice.csv` | grid, x, y, munsell_code, tile_hex, english_color, spanish_color, tsimane_color | 80 | Mixed | Linguistics |
+
+---
+
+## 🧠 Quick Reference: How to Choose an Algorithm
+
+```
+Is your target variable continuous (numbers)?
+├── YES → REGRESSION
+│   ├── Few features, linear relationship? → Linear Regression (lion-nose-color)
+│   ├── Multiple features? → Multiple Regression (blood-pressure, car-dimensions)
+│   ├── Non-linear relationship? → Polynomial Regression, Neural Networks
+│   └── Large dataset? → Neural Network, XGBoost (typing-speeds)
+│
+└── NO → CLASSIFICATION
+    ├── Binary (2 classes)?
+    │   ├── Small data, interpretable? → Logistic Regression (animal-sleep)
+    │   ├── Distance matters? → KNN (jean-pockets)
+    │   └── Clear margin? → SVM (banknote-dimensions)
+    ├── Multi-class (3+ classes)?
+    │   ├── Need interpretability? → Decision Tree (typing-speeds)
+    │   ├── Need best accuracy? → Random Forest, XGBoost (typing-speeds)
+    │   └── Text data? → Naive Bayes, SVM (emoji-sentiment)
+    └── No target variable? → UNSUPERVISED
+        ├── Find groups? → K-Means, DBSCAN (world-indicators)
+        ├── Reduce features? → PCA (world-indicators)
+        └── Visualize high-dim? → t-SNE (world-indicators)
+```
+
+---
+
 ## 🧠 Algorithms Implemented
 
-| # | Algorithm | Type | Dataset Used |
-|---|-----------|------|--------------|
-| 1 | Linear Regression (Simple & Multiple) | Supervised - Regression | Blood Pressure, Lion Nose Color |
-| 2 | Logistic Regression | Supervised - Classification | Animal Sleep (diet prediction) |
-| 3 | K-Nearest Neighbors | Supervised - Classification/Regression | Jean Pockets (gender prediction) |
-| 4 | Decision Trees & Random Forest | Supervised - Classification | Typing Speeds (layout prediction) |
-| 5 | Support Vector Machines | Supervised - Classification | Banknote Dimensions |
-| 6 | Ensemble Methods (XGBoost, AdaBoost, GradientBoosting) | Supervised - Classification | Typing Speeds |
-| 7 | K-Means, DBSCAN, Hierarchical Clustering | Unsupervised - Clustering | World Indicators |
-| 8 | PCA & t-SNE | Unsupervised - Dimensionality Reduction | World Indicators, Frog Reflectance |
-| 9 | Neural Networks (MLP, Deep Learning) | Deep Learning | Typing Speeds (WPM prediction) |
-| 10 | NLP (TF-IDF, Sentiment Analysis) | NLP | Emoji Sentiment |
+| # | Algorithm | Type | Dataset Used | Notebook |
+|---|-----------|------|--------------|----------|
+| 1 | Linear Regression (Simple & Multiple & Polynomial) | Supervised - Regression | Blood Pressure, Lion Nose Color | `01_linear_regression/` |
+| 2 | Logistic Regression (Binary & Multi-class) | Supervised - Classification | Animal Sleep | `02_logistic_regression/` |
+| 3 | K-Nearest Neighbors | Supervised - Classification & Regression | Jean Pockets | `03_knn/` |
+| 4 | Decision Trees & Random Forest | Supervised - Classification | Typing Speeds | `04_decision_trees_random_forest/` |
+| 5 | Support Vector Machines | Supervised - Classification | Banknote Dimensions | `05_svm/` |
+| 6 | Ensemble Methods (AdaBoost, GradientBoosting, XGBoost, Stacking) | Supervised - Classification | Typing Speeds | `06_ensemble_methods/` |
+| 7 | K-Means, DBSCAN, Hierarchical Clustering | Unsupervised - Clustering | World Indicators | `07_clustering/` |
+| 8 | PCA & t-SNE | Unsupervised - Dim. Reduction | World Indicators, Frog Reflectance | `08_dimensionality_reduction/` |
+| 9 | Neural Networks (from scratch + Keras) | Deep Learning | Typing Speeds | `09_neural_networks/` |
+| 10 | NLP (TF-IDF, Naive Bayes, Sentiment) | NLP | Emoji Sentiment | `10_nlp/` |
 
-## 📊 Datasets
-
-All datasets are real-world data covering diverse domains:
-
-- **Blood Pressure (USA)** — Age vs. blood pressure measurements (100 samples)
-- **Lion Nose Color** — Age vs. nose pigmentation in lions (92 samples)
-- **Car Dimensions** — Vehicle measurements across brands (106 samples)
-- **Animal Sleep** — Sleep patterns by diet and mass (78 samples)
-- **Typing Speeds** — Typing performance data (168K+ samples)
-- **Emoji Sentiment** — Sentiment scores for emojis (752 samples)
-- **World Indicators** — Global population, life expectancy, income (1505 samples)
-- **Jean Pockets** — Pocket measurements by gender (81 samples)
-- **Banknote Dimensions** — Currency note measurements
-- **Frog Toxicity/Reflectance** — Biological data for poison dart frogs
+---
 
 ## 🚀 Getting Started
 
@@ -82,6 +159,8 @@ jupyter notebook
 # Navigate to notebooks/ folder and open any notebook
 ```
 
+---
+
 ## 🛠 Tech Stack
 
 - **Python 3.9+**
@@ -109,9 +188,10 @@ jupyter notebook
 1. **Problem Statement** — Clear definition of the task
 2. **Data Exploration** — EDA with visualizations
 3. **Data Preprocessing** — Cleaning, encoding, scaling
-4. **Model Implementation** — Algorithm with explanations
+4. **Model Implementation** — Algorithm with explanations (+ from-scratch implementations)
 5. **Model Evaluation** — Metrics, confusion matrices, learning curves
-6. **Conclusions** — Key findings and takeaways
+6. **Hyperparameter Tuning** — GridSearchCV, cross-validation
+7. **Conclusions** — Key findings and takeaways
 
 ## 👤 Author
 
